@@ -241,6 +241,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 beforeImg.alt = before.alt;
                 afterImg.src = after.src;
                 afterImg.alt = after.alt;
+                const [tagBefore, tagAfter] = compare.querySelectorAll('.mural-compare__tag');
+                tagBefore.textContent = card.dataset.labelBefore || 'Antes';
+                tagAfter.textContent = card.dataset.labelAfter || 'Después';
 
                 steps.replaceChildren(...[...card.querySelectorAll('.mural-card__case span')].map((item, index) => {
                     const step = document.createElement('li');
